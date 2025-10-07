@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontakt — Ihr Unternehmen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Logo -->
+  <header class="wrap">
+    <div class="box logo">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Ihr Unternehmen</span>
+    </div>
+  </header>
+
+  <!-- Menü (gleich wie Index) -->
+  <nav class="wrap main">
+    <div class="box nav-inner">
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Produkte ▾</a>
+        <div class="submenu box" role="menu" aria-label="Produkte Untermenü">
+          <a href="product1.html" role="menuitem">Produkt 1</a>
+          <a href="product2.html" role="menuitem">Produkt 2</a>
+          <a href="product3.html" role="menuitem">Produkt 3</a>
+          <a href="product4.html" role="menuitem">Produkt 4</a>
+          <a href="product5.html" role="menuitem">Produkt 5</a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="research.html">Forschung & Zusammenarbeit</a>
+
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Kontakt ▾</a>
+        <div class="submenu box" role="menu" aria-label="Kontakt Untermenü">
+          <!-- Auto-füllt Ihre Adresse -->
+          <a href="mailto:test-web@gmail.com?subject=Kontaktanfrage&body=Hallo%20Team%2C%0A%0AIch%20habe%20folgende%20Frage%3A%0A%0A" role="menuitem">E-Mail senden</a>
+          <!-- Springt zum Standort-Abschnitt auf dieser Seite -->
+          <a href="#standorte" role="menuitem">Standorte</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Kontakt-Panel -->
+  <section class="wrap">
+    <div class="box pad">
+      <h2>Kontakt</h2>
+      <p class="muted">Wir freuen uns auf Ihre Nachricht.</p>
+      <p>
+        <a class="nav-link"
+           href="mailto:test-web@gmail.com?subject=Kontaktanfrage&body=Hallo%20Team%2C%0A%0AIch%20habe%20folgende%20Frage%3A%0A%0A">
+           E-Mail senden (test-web@gmail.com)
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Standorte mit externer Website -->
+  <section id="standorte" class="wrap">
+    <div class="box pad">
+      <h2>Standorte</h2>
+      <p class="muted">Besuchen Sie unsere Standortseite für Anfahrt, Öffnungszeiten und weitere Informationen.</p>
+      <!-- Passen Sie die URL an Ihre echte Standort-/Maps-Seite an -->
+      <p><a class="nav-link" href="https://maps.google.com/?q=Ihr+Unternehmen" target="_blank" rel="noopener">Standort-Webseite öffnen</a></p>
+    </div>
+  </section>
+
+  <!-- Bilder mit Beschreibung (Grid wie Produkte) -->
+  <section class="wrap">
+    <div class="box pad">
+      <h2>Impressionen</h2>
+      <div class="product-grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Teamfoto 1">
+          <div class="content">
+            <strong>Team</strong>
+            <p class="muted">aaa</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1200&auto=format&fit=crop" alt="Büro">
+          <div class="content">
+            <strong>aaa</strong>
+            <p class="muted">Inspiration für neue Ideen.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop" alt="Labor/Workshop">
+          <div class="content">
+            <strong>aaa&nbsp;</strong>
+            <p class="muted">aaaaa</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platzhalter für weitere Inhalte -->
+      <div class="placeholder" style="margin-top:16px;">
+        Platz für weitere Inhalte (Dokumente, Formulare, Anfahrtsskizzen …)
+      </div>
+    </div>
+  </section>
+</body>
+</html>

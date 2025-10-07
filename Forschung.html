@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Forschung & Zusammenarbeit — Ihr Unternehmen</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Zusatz-Layout für Formular und Fußbereich */
+    form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--ring);
+      background: color-mix(in srgb, var(--panel) 90%, transparent);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    form input:focus, form textarea:focus {
+      outline: 2px solid var(--accent);
+    }
+    form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    form button:hover {
+      opacity: 0.9;
+    }
+
+    /* Stelle sicher, dass Boxen genug Platz haben */
+    section.wrap {
+      margin-bottom: 40px;
+    }
+    .box.pad {
+      display: block;
+      overflow: visible; /* verhindert Abschneiden */
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo -->
+  <header class="wrap">
+    <div class="box logo"><span class="mark" aria-hidden="true"></span><span>Ihr Unternehmen</span></div>
+  </header>
+
+  <!-- Zentriertes Menü -->
+  <nav class="wrap main">
+    <div class="box nav-inner">
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Produkte ▾</a>
+        <div class="submenu box" role="menu" aria-label="Produkte Untermenü">
+          <a href="product1.html">Produkt 1</a>
+          <a href="product2.html">Produkt 2</a>
+          <a href="product3.html">Produkt 3</a>
+          <a href="product4.html">Produkt 4</a>
+          <a href="product5.html">Produkt 5</a>
+        </div>
+      </div>
+      <a class="nav-link" href="research.html">Forschung & Zusammenarbeit</a>
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Kontakt ▾</a>
+        <div class="submenu box" role="menu" aria-label="Kontakt Untermenü">
+          <a href="mailto:test-web@gmail.com?subject=Kontaktanfrage&body=Hallo%20Team%2C%0A%0AIch%20habe%20folgende%20Frage%3A%0A%0A">E-Mail senden</a>
+          <a href="contact.html#standorte">Standorte</a>
+        </div>
+      </div>
+      <a class="nav-link" href="index.html">Startseite</a>
+    </div>
+  </nav>
+
+  <!-- Forschung & Zusammenarbeit -->
+  <section class="wrap">
+    <div class="box pad">
+      <h2>Forschung & Zusammenarbeit</h2>
+      <p class="muted">
+        Senden Sie uns Ihre Anfrage über das Formular.
+        Wir melden uns zeitnah zurück.
+      </p>
+
+      <!-- Formular -->
+      <form
+        action="mailto:test-web@gmail.com?subject=Anfrage%20Forschung%20%26%20Zusammenarbeit"
+        method="post"
+        enctype="text/plain"
+      >
+        <div>
+          <label for="name"><strong>Name*</strong></label><br/>
+          <input id="name" name="Name" type="text" required placeholder="Ihr Name" />
+        </div>
+
+        <div>
+          <label for="phone"><strong>Telefonnummer</strong></label><br/>
+          <input id="phone" name="Telefon" type="tel" placeholder="+49 123 4567890" />
+        </div>
+
+        <div>
+          <label for="email"><strong>E-Mail*</strong></label><br/>
+          <input id="email" name="E-Mail" type="email" required placeholder="name@beispiel.de" />
+        </div>
+
+        <div>
+          <label for="message"><strong>Ihre Anfrage/Anforderung*</strong></label><br/>
+          <textarea id="message" name="Nachricht" required
+            placeholder="Beschreiben Sie Ihr Vorhaben, Ziele, Zeitrahmen …"
+            style="min-height:150px"></textarea>
+        </div>
+
+        <div style="display:flex; gap:.8rem; align-items:center; flex-wrap:wrap;">
+          <button type="submit">Absenden</button>
+          <button type="reset" style="background:var(--panel); border:1px solid var(--ring); color:var(--text);">Zurücksetzen</button>
+          <span class="muted" style="font-size:.9rem">* Pflichtfelder</span>
+        </div>
+
+        <p class="muted" style="margin-top:.3rem">
+          Hinweis:
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Zusätzlicher Bereich unten -->
+  <section class="wrap">
+    <div class="box pad">
+      <h3>Themen</h3>
+      <p class="muted">
+        Hie.
+      </p>
+      <div class="placeholder" style="margin-top:16px;">
+        Platzhalter für weitere Inhalte
+      </div>
+    </div>
+  </section>
+</body>
+</html>
+
+

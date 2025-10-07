@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ihr Unternehmen — Startseite</title>
+  <meta name="description" content="Website von Ihr Unternehmen. Produkte, Forschung & Zusammenarbeit, Kontakt und Standorte." />
+  <link rel="icon" href="assets/favicon.png" />
+  <style>
+    /* ========= Base / Theme ========= */
+    :root{
+      --bg:#0f1221;
+      --panel:#121633;
+      --ring:#263066;
+      --text:#e9eef6;
+      --muted:#b7c1cf;
+      --accent:#7cc4ff;
+      --radius:18px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 30% -10%, #1a2444 0%, transparent 60%),
+        radial-gradient(1000px 500px at 100% 10%, #17213f 0%, transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{opacity:.9}
+
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:0 18px}
+    .box{
+      background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 80%, transparent), var(--panel));
+      border:1px solid var(--ring);
+      border-radius:var(--radius);
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+    }
+    .pad{padding:20px}
+    .muted{color:var(--muted)}
+
+    /* ========= Header / Logo ========= */
+    header{padding:28px 0 14px}
+    .logo{
+      display:flex; align-items:center; justify-content:center;
+      padding:18px; text-align:center; font-weight:700; font-size:1.5rem;
+    }
+    .logo .mark{
+      width:36px; height:36px; border-radius:10px; margin-right:.6rem;
+      background:linear-gradient(135deg,#77e0ff, #7cc4ff 60%, #a8b9ff);
+      box-shadow:0 10px 28px rgba(124,196,255,.35)
+    }
+
+    /* ========= Zentrierte Navigation mit Dropdowns ========= */
+    nav.main{
+      margin:14px auto;
+      width:100%;
+      display:flex;
+      justify-content:center;   /* zentriert die innere Leiste */
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:center;   /* zentriert die Menüpunkte */
+      gap:1.2rem;
+      padding:12px 16px;
+      width:100%;
+      text-align:center;
+    }
+    .nav-link, .menu{
+      position:relative;
+      padding:.55rem .9rem;
+      border-radius:12px;
+      color:var(--text);
+      cursor:pointer;
+    }
+    .nav-link:hover, .menu:hover{
+      background:color-mix(in srgb, var(--panel) 65%, transparent);
+    }
+    /* Dropdown */
+    .menu:focus-within .submenu,
+    .menu:hover .submenu{ display:block }
+    .submenu{
+      display:none;
+      position:absolute;
+      top:105%;
+      left:0;
+      background:var(--panel);
+      border:1px solid var(--ring);
+      border-radius:12px;
+      min-width:200px;
+      padding:.4rem;
+      z-index:20;
+      text-align:left;
+    }
+    .submenu a{
+      display:block;
+      padding:.55rem .7rem;
+      border-radius:8px;
+    }
+    .submenu a:hover{
+      background:color-mix(in srgb, var(--panel) 60%, transparent);
+    }
+
+    /* ========= Karussell (5 Slides × 5s) ========= */
+    .carousel{position:relative; height:360px; overflow:hidden}
+    .carousel figure{position:absolute; inset:0; margin:0}
+    .carousel img{
+      width:100%; height:100%; object-fit:cover;
+      border-radius:calc(var(--radius) - 2px);
+      opacity:0;
+      animation:fade 25s infinite; /* 5 Slides × 5s = 25s */
+    }
+    .carousel figure:nth-child(1) img{animation-delay:0s}
+    .carousel figure:nth-child(2) img{animation-delay:5s}
+    .carousel figure:nth-child(3) img{animation-delay:10s}
+    .carousel figure:nth-child(4) img{animation-delay:15s}
+    .carousel figure:nth-child(5) img{animation-delay:20s}
+    @keyframes fade{
+      0%{opacity:0}
+      5%{opacity:1}
+      30%{opacity:1}
+      35%{opacity:0}
+      100%{opacity:0}
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width:900px){
+      .carousel{height:300px}
+    }
+    @media (max-width:600px){
+      .carousel{height:240px}
+      .nav-inner{gap:.6rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Logo ===== -->
+  <header class="wrap">
+    <div class="box logo" aria-label="Firmenlogo">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Ihr Unternehmen</span>
+    </div>
+  </header>
+
+  <!-- ===== Zentrierte Menüleiste ===== -->
+  <nav class="wrap main" aria-label="Hauptmenü">
+    <div class="box nav-inner">
+      <!-- Produkte Dropdown -->
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Produkte ▾</a>
+        <div class="submenu box" role="menu" aria-label="Produkte Untermenü">
+          <a href="product1.html" role="menuitem">Produkt 1</a>
+          <a href="product2.html" role="menuitem">Produkt 2</a>
+          <a href="product3.html" role="menuitem">Produkt 3</a>
+          <a href="product4.html" role="menuitem">Produkt 4</a>
+          <a href="product5.html" role="menuitem">Produkt 5</a>
+        </div>
+      </div>
+
+      <!-- Forschung -->
+      <a class="nav-link" href="Forschung.html">Forschung & Zusammenarbeit</a>
+
+      <!-- Kontakt Dropdown (ohne Karriere) -->
+      <div class="menu">
+        <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false">Kontakt ▾</a>
+        <div class="submenu box" role="menu" aria-label="Kontakt Untermenü">
+          <!-- E-Mail vorbefüllt -->
+          <a role="menuitem"
+             href="mailto:test-web@gmail.com?subject=Kontaktanfrage&body=Hallo%20Team%2C%0A%0AIch%20habe%20folgende%20Frage%3A%0A%0A">
+             E-Mail senden
+          </a>
+          <!-- Standorte: interne Kontaktseite mit Anker (kannst du auf externe Website ändern) -->
+          <a href="contact.html#standorte" role="menuitem">Standorte</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Bild-Karussell ===== -->
+  <section class="wrap" aria-label="Galerie">
+    <div class="box carousel">
+      <figure><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop" alt="Unternehmensfoto 1"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1600&auto=format&fit=crop" alt="Unternehmensfoto 2"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1600&auto=format&fit=crop" alt="Unternehmensfoto 3"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="Unternehmensfoto 4"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Unternehmensfoto 5"></figure>
+    </div>
+  </section>
+
+  <!-- ===== Unternehmensbeschreibung ===== -->
+<section class="wrap">
+    <div class="box pad">
+      <h2>Über</h2>
+      <p class="muted">
+        Willkommen .
+      </p>
+      <p class="muted">
+        Text
+      </p>
+    </div>
+</section>
+
+  <!-- ===== Optionaler Infobereich (kannst du löschen) ===== -->
+  <section class="wrap">
+    <div class="box pad">
+      <h2>Aktuelles</h2>
+      <p class="muted">Hier kann</p>
+    </div>
+  </section>
+</body>
+</html>
+

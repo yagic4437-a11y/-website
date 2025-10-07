@@ -1,0 +1,167 @@
+/* ========= Base / Theme ========= */
+:root{
+  --bg:#0f1221;
+  --panel:#121633;
+  --ring:#263066;
+  --text:#e9eef6;
+  --muted:#b7c1cf;
+  --accent:#7cc4ff;
+  --radius:18px;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 600px at 30% -10%, #1a2444 0%, transparent 60%),
+    radial-gradient(1000px 500px at 100% 10%, #17213f 0%, transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{opacity:.9}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 18px}
+
+.box{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 80%, transparent), var(--panel));
+  border:1px solid var(--ring);
+  border-radius:var(--radius);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.pad{padding:20px}
+.muted{color:var(--muted)}
+
+/* ========= Header / Logo ========= */
+header{padding:28px 0 14px}
+.logo{
+  display:flex; align-items:center; justify-content:center;
+  padding:18px; text-align:center; font-weight:700; font-size:1.5rem;
+}
+.logo .mark{
+  width:36px; height:36px; border-radius:10px; margin-right:.6rem;
+  background:linear-gradient(135deg,#77e0ff, #7cc4ff 60%, #a8b9ff);
+  box-shadow:0 10px 28px rgba(124,196,255,.35)
+}
+
+/* ========= Centered Navigation with dropdown ========= */
+/* The nav itself spans full width and centers its inner bar */
+nav.main{
+  margin:14px auto;
+  width:100%;
+  display:flex;              /* ensures centering of the inner bar */
+  justify-content:center;
+}
+
+/* The visible menu bar; force full width and center contents */
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:center;    /* center menu items */
+  gap:1.2rem;
+  padding:12px 16px;
+  width:100%;                /* make inner bar span the .box so centering is perfect */
+  text-align:center;
+}
+
+.nav-link, .menu{
+  position:relative;
+  padding:.55rem .9rem;
+  border-radius:12px;
+  color:var(--text);
+  cursor:pointer;
+}
+.nav-link:hover, .menu:hover{
+  background:color-mix(in srgb, var(--panel) 65%, transparent);
+}
+
+/* Dropdown */
+.menu:focus-within .submenu,
+.menu:hover .submenu{ display:block }
+
+.submenu{
+  display:none;
+  position:absolute;
+  top:105%;
+  left:0;                    /* drop-start under its trigger */
+  background:var(--panel);
+  border:1px solid var(--ring);
+  border-radius:12px;
+  min-width:200px;
+  padding:.4rem;
+  z-index:20;
+  text-align:left;
+}
+.submenu a{
+  display:block;
+  padding:.55rem .7rem;
+  border-radius:8px;
+}
+.submenu a:hover{
+  background:color-mix(in srgb, var(--panel) 60%, transparent);
+}
+
+/* ========= Carousel (5s per slide; adjust N by delays + duration) ========= */
+.carousel{position:relative; height:360px; overflow:hidden}
+.carousel figure{position:absolute; inset:0; margin:0}
+.carousel img{
+  width:100%; height:100%; object-fit:cover;
+  border-radius:calc(var(--radius) - 2px);
+  opacity:0;
+  animation:fade 25s infinite;     /* 5 slides × 5s */
+}
+/* Staggered delays for 5 slides (add more if you add slides) */
+.carousel figure:nth-child(1) img{animation-delay:0s}
+.carousel figure:nth-child(2) img{animation-delay:5s}
+.carousel figure:nth-child(3) img{animation-delay:10s}
+.carousel figure:nth-child(4) img{animation-delay:15s}
+.carousel figure:nth-child(5) img{animation-delay:20s}
+
+@keyframes fade{
+  0%{opacity:0}
+  5%{opacity:1}
+  30%{opacity:1}
+  35%{opacity:0}
+  100%{opacity:0}
+}
+
+/* ========= Product Grid (used on product pages) ========= */
+.product-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:16px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--ring);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+}
+.card .content{padding:14px}
+.placeholder{
+  min-height:160px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  border:1px dashed var(--ring);
+  border-radius:12px
+}
+
+/* ========= Responsive ========= */
+@media (max-width:900px){
+  .product-grid{grid-template-columns:1fr 1fr}
+  .carousel{height:300px}
+
+@media (max-width:600px){
+  .product-grid{grid-template-columns:1fr}
+  .carousel{height:240px}
+  .nav-inner{gap:.6rem}
+	}
+
